@@ -1,12 +1,12 @@
 # OpenPaper 論文館
 
-Dawn's open research-paper line — live at https://openpaper.dawnstudio.app/
+**[繁體中文](README.md) | [English](README.en.md)**
 
-Static site (no build step, no trackers). `index.html` is the hall; `papers/` holds one
-readable page per paper, rendered from the full texts filed in the Dawn DB (Full-Text Law:
-提要 is the admission ticket, never a substitute).
+Dawn 的開放研究論文系列，線上版：https://openpaper.dawnstudio.app/
 
-Sources:
-- Founding brief: Dawn workspace `dawn-openpaper-founding.md` (Paper №1 = the auto-grading lifecycle)
-- Content Pack v1: 8 curated frontier papers, honestly carded
-- Vault shelf: 📄 OpenPaper 論文架 (full texts)
+靜態網站（沒有 build step，沒有追蹤器）。`index.html` 是大堂；`papers/` 內每篇論文各有一個易讀頁面，由存於 Dawn DB 的全文產生（全文法則：提要是入場券，絕不能代替全文）。
+
+來源：
+- 創立簡報：Dawn workspace `dawn-openpaper-founding.md`（論文 №1 = 自動評分的生命週期）
+- 內容包 v1：8 篇精選前沿論文，如實製成卡片
+- Vault 書架：📄 OpenPaper 論文架（全文）
