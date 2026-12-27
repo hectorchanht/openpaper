@@ -1,0 +1,15 @@
+# No page paints past a 320px phone (Dawn canon conv-684). Renders every page of the repo tree in headless Chrome.
+name: card-overflow
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  card-overflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every page fits a 320px phone
+        run: python3 .smoke/card_overflow_test.py
