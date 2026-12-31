@@ -8,3 +8,6 @@ Severity: medium. Source: `.planning/audits/drift-2026-12-29.md` D3, checked at 
 
 ## Do
 Add one workflow on push and pull_request that runs the three as parallel jobs. `ubuntu-latest` has Chrome (card-overflow already relies on it).
+
+## Done (2026-12-31)
+`.github/workflows/tests.yml` runs all three, plus `full_text_test.py`, as parallel jobs on push and pull_request.

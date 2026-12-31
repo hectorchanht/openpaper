@@ -1,0 +1,24 @@
+# The repo's own tests: site integrity, page scripts, publish middleware, and the full-text claim.
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        run:
+          - python3 .smoke/site_integrity_test.py
+          - python3 .smoke/page_behaviour_test.py
+          - python3 .smoke/full_text_test.py -v
+          - node --test .smoke/middleware_test.mjs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: ${{ matrix.run }}
