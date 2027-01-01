@@ -148,32 +148,44 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
       <p lang="zh-Hant">評分機制係抄巨人嘅（PageRank、TrustRank、Eigenfactor、Penguin 時代嘅邊政策）；但「分數 → 升降級」嘅生命週期機器，世上冇現成嘅——生命週期本身就係 Dawn 嘅原創貢獻，篇論文 claim 嘅正正就係呢樣，唔多唔少。未有實物之前唔 claim：claim 隨住 grader 出貨同驗證先成熟。</p>
     </div>
     <section class="claimbox" id="evidence">
-      <h3>First evidence, 2026-12-31 / 首批證據</h3>
-      <p><strong>The grader ran on the real canon for the first time. The result is negative: it found none of the founder's handpicks, and it would have demoted the main rule register.</strong> It was a dry run, so no file was moved. This paper stays 查證中.</p>
-      <p><strong>What ran.</strong> The scorer that already ranks Dawn's canon search (PageRank, restarted from the canon files), plus a new promote/demote step. A canon file is scored without its own seed vote. A score of 1 is the average file.</p>
+      <h3>Evidence: two dry runs on the real canon, 2026-12-31 / 證據：兩次試行</h3>
+      <p><strong>The second run no longer demotes the main rule register, but it still promotes none of the founder's handpicks: 0 of 49.</strong> Both were a dry run, so no file was moved. This paper stays 查證中 until a real move has run and survived review.</p>
+      <p><strong>What ran.</strong> The scorer that already ranks Dawn's canon search (PageRank, restarted from the canon files), plus a promote/demote step. A canon file is scored without its own seed vote. A score of 1 is the average file.</p>
       <ul>
-        <li><strong>Promote:</strong> score at or above 2.40, the median of the canon files that other canon files cite, with citations from at least two folders.</li>
-        <li><strong>Demote:</strong> score below 1.20, half of that, and no change to the file for 30 days. Missing links alone never demote.</li>
+        <li><strong>Promote:</strong> score at or above the median of the canon files that other canon files cite, with citations from at least two folders.</li>
+        <li><strong>Demote:</strong> score below half of that, and no change to the file for 30 days. Missing links alone never demote.</li>
         <li><strong>Handpicks:</strong> 49 replies the founder marked with a reaction, each kept as a note. The grader never sees them as a signal.</li>
       </ul>
-      <div class="twrap"><table><thead><tr><th>Measured</th><th>Result</th></tr></thead><tbody>
-        <tr><td>Files read</td><td>990, with 239 links between them</td></tr>
-        <tr><td>Kinds of file</td><td>100 canon, 127 copies of canon (not graded), 763 other notes</td></tr>
-        <tr><td>Canon files cited by another canon file</td><td>13 of 100</td></tr>
-        <tr><td>Notes it would promote</td><td>0 (2 were cited by canon and fell short)</td></tr>
-        <tr><td>Canon files it would demote</td><td>35</td></tr>
-        <tr><td>Canon files under the bar, but changed recently</td><td>52</td></tr>
-        <tr><td>Handpicks it would promote</td><td>0 of 49; none scored above zero</td></tr>
-        <tr><td>Demotions that hold a ruling marked GOLD under the founder's name</td><td>4 of 35, among them the main rule register and the long-term memory</td></tr>
-      </tbody></table></div>
-      <p><strong>Why it failed, as far as measured.</strong></p>
+      <p><strong>What changed for run 2.</strong></p>
       <ul>
-        <li>The link graph is too thin. Canon files mostly name each other in plain text: 70 of the 100 are named by another canon file, but only 13 are reached by a link the scorer can read.</li>
-        <li>The age test was not real. All 35 demotions carry the same file time, to the minute, so the 30 days count from one bulk write and not from the last real edit.</li>
-        <li>Nothing in the canon links to the handpicked notes, so a link score cannot find them.</li>
+        <li><strong>Mentions count.</strong> A file named in plain text is now a citation, at weight 0.3 against 1 for a link (§6). A name that several files share counts only inside its own folder.</li>
+        <li><strong>Dates.</strong> A file time shared with another file is a batch copy, not an edit. The newest date the file itself states is used instead. The last write must also be 30 days old, because a file can be edited without stating a new date.</li>
+        <li><strong>Rulings.</strong> A canon file that holds a ruling marked GOLD under the founder's name is never demoted. This is a rule, not a score.</li>
       </ul>
-      <p><strong>Not tested yet:</strong> public handpicks, editor curation, and any real promotion or demotion. The dry run now repeats whenever the canon changes, and logs each entry that joins or leaves its lists.</p>
-      <p lang="zh-Hant"><strong>首次以真實 canon 試行，結果為負：</strong>創辦人親手挑選的 49 篇，無一獲升級；建議降級的 35 份之中，4 份載有創辦人標為 GOLD 的裁定，包括主規則冊。此為 dry run，未有移動任何檔案。主因有三：canon 之間多以純文字互相提及，可讀連結太少（100 份之中僅 13 份）；35 份的檔案時間完全相同，「30 日未改」並非真實修改日期；canon 之內並無連結指向該 49 篇。本論文維持查證中。</p>
+      <div class="twrap"><table><thead><tr><th>Measured</th><th>Run 1</th><th>Run 2</th></tr></thead><tbody>
+        <tr><td>Files read</td><td>990</td><td>994</td></tr>
+        <tr><td>Citations read</td><td>239 links</td><td>239 links and 2,692 mentions</td></tr>
+        <tr><td>Canon files cited by another canon file</td><td>13 of 100</td><td>82 of 101</td></tr>
+        <tr><td>Promote bar / demote bar</td><td>2.40 / 1.20</td><td>1.99 / 1.00</td></tr>
+        <tr><td>Notes it would promote</td><td>0</td><td>10</td></tr>
+        <tr><td>Canon files it would demote</td><td>35</td><td>16</td></tr>
+        <tr><td>Canon files under the bar, but changed recently</td><td>52</td><td>23</td></tr>
+        <tr><td>Handpicks it would promote</td><td>0 of 49</td><td>0 of 49</td></tr>
+        <tr><td>Handpicks with any score above zero</td><td>0 of 49</td><td>1 of 49</td></tr>
+        <tr><td>Demotions that hold a GOLD ruling</td><td>4 of 35</td><td>0 of 16</td></tr>
+      </tbody></table></div>
+      <p><strong>How to read it.</strong></p>
+      <ul>
+        <li>The canon had moved a little between the runs. The run 1 rules on the run 2 canon give 33 demotions, 3 of them with a GOLD ruling.</li>
+        <li>The GOLD rule did not have to act in run 2: every file with a ruling either scored above the demote bar or had changed recently. From now on that row is zero by rule, so it no longer tests the score.</li>
+        <li>Of the 16 demotions, 9 are dated one-off reports and 7 are standing canon files. Nobody has reviewed the 16 demotions or the 10 promotions yet.</li>
+        <li>The handpicks still fail. Almost nothing in the canon names those notes, so a citation score cannot find them, with or without mentions.</li>
+        <li>The stated date is an estimate. For 23 canon files with a git history, it was within a day of the last commit for 16 and too early for 7, by up to 30 days. That is why the last write must be old as well.</li>
+        <li>One fix came after a first look at run 2: a file name used in 31 folders had been read as one file, and an unrelated note topped the list. The folder rule above removed it. The handpick result was 0 of 49 before and after.</li>
+        <li>Canon search still ranks by links only. With mentions, 168 canon titles were found first 125 times against 124, but the top result of about 3 in 10 real searches changed, with no sign that it was better.</li>
+      </ul>
+      <p><strong>Not tested yet:</strong> public handpicks, editor curation, and any real promotion or demotion. Generated lists are not told apart from written text, though §6 gives them no weight. The dry run repeats whenever the canon changes, and logs each entry that joins or leaves its lists.</p>
+      <p lang="zh-Hant"><strong>第二次試行：</strong>主規則冊不再被列入降級，但創辦人親手挑選的 49 篇，仍無一獲升級。是次加入三項改動：正文提及檔名亦算引用（權重 0.3，連結為 1）；批次複製的檔案時間不當作修改日期；載有 GOLD 裁定的檔案絕不降級。canon 之間有引用的檔案由 100 份之中 13 份增至 101 份之中 82 份；建議降級由 35 份減至 16 份，其中載有 GOLD 裁定者由 4 份減至 0 份；建議升級由 0 份增至 10 份，全部尚未經人手審核。親選筆記落空，因 canon 之內幾乎無檔案提及它們。兩次均為 dry run，未有移動任何檔案。本論文維持查證中，直至真實升降執行並通過審核。</p>
     </section>
 <h2>How Google Ranks the Internet — Copyable Mechanics for Corpus Auto-Grading</h2>
 <h3>Summary</h3>

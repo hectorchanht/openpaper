@@ -78,6 +78,11 @@ class Labels(unittest.TestCase):
         box = re.search(r'id="evidence">(.*?)</section>', page, re.S).group(1)
         for fact in ("dry run", "0 of 49", "4 of 35", "Not tested yet", "stays 查證中"):
             self.assertIn(fact, box)
+        rows = {r[0]: r[1:] for r in (re.findall(r"<td>(.*?)</td>", tr) for tr in re.findall(r"<tr>(.*?)</tr>", box)) if r}
+        self.assertEqual(rows["Handpicks it would promote"], ["0 of 49", "0 of 49"])
+        self.assertEqual(rows["Demotions that hold a GOLD ruling"], ["4 of 35", "0 of 16"])
+        self.assertEqual(rows["Canon files cited by another canon file"], ["13 of 100", "82 of 101"])
+        self.assertIn("zero by rule", box)
         self.assertRegex(page, r'class="status"[^>]*>[^<]*查證中')
         text = json.loads(re.search(r"^var I18N = (\{.*\});$", read(os.path.join(ROOT, "index.html")), re.M).group(1))
         for lang in ("en", "zh"):
