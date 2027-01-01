@@ -10,3 +10,6 @@ Severity: medium. Source: `.planning/audits/drift-2026-12-29.md` D4, checked at 
 
 ## Do
 Give pack cards their own labels (for example "Read the card" and "Summary card; the paper is at the source link"). Say in both READMEs which pages are full texts, and where the renderer lives or that pages are edited by hand.
+
+## Done 2026-12-31
+Pack cards and pages say "summary card"; both READMEs say which pages are full texts and that pages are edited by hand. Test: `.smoke/full_text_test.py` (Labels).

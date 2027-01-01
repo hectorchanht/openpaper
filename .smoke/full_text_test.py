@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""full_text_test.py - the hall says the classics are filed in full, and the Dawn DB really holds them.
+"""full_text_test.py - the hall says the classics are filed in full, and the Dawn DB really holds them;
+each page is labelled as what it is (full text or summary card).
 
 The hall half runs anywhere. The Dawn DB half needs the vault (DAWN_VAULT, default ~/dawn-vault) and is
 skipped by name where there is none, as in CI.
@@ -34,6 +35,54 @@ class Hall(unittest.TestCase):
                 with self.subTest(lang, key=key):
                     self.assertIn(title, text[lang][key])
                     self.assertNotIn(owed, text[lang][key])
+
+
+class Labels(unittest.TestCase):
+    """A page says "full text" only when it is one, and Paper 1 claims no more than its evidence."""
+
+    def slugs(self, name):
+        line = re.search(r"^var %s = \[(.*)\];$" % name, read(os.path.join(ROOT, "index.html")), re.M).group(1)
+        return re.findall(r'slug:"([^"]+)"', line)
+
+    def filed(self, page):
+        return re.findall(r'filed:"([^"]*)"', page)
+
+    def test_pack_pages_are_labelled_summary_cards(self):
+        self.assertEqual(len(self.slugs("PACK")), 8)
+        for slug in self.slugs("PACK"):
+            with self.subTest(slug):
+                page = read(os.path.join(ROOT, "papers", slug + ".html"))
+                en, zh = self.filed(page)
+                self.assertIn("Summary card", en)
+                self.assertIn("提要卡", zh)
+                self.assertNotIn("Full text", en)
+                self.assertNotIn("全文卡", page)
+
+    def test_dawn_papers_are_long_enough_to_be_full_texts(self):
+        for slug in self.slugs("DAWN"):
+            with self.subTest(slug):
+                page = read(os.path.join(ROOT, "papers", slug + ".html"))
+                body = re.sub(r"<[^>]+>", "", re.search(r'<article class="full">(.*?)</article>', page, re.S).group(1))
+                self.assertGreater(len(body), 9000)
+                self.assertRegex(self.filed(page)[0], "as filed in the Dawn DB")
+
+    def test_hall_cards_link_to_a_summary_card_or_a_full_text(self):
+        hall = read(os.path.join(ROOT, "index.html"))
+        self.assertIn('groupKey === "groupPack" ? "readCard" : "read"', hall)
+        text = json.loads(re.search(r"^var I18N = (\{.*\});$", hall, re.M).group(1))
+        self.assertIn("summary card", text["en"]["readCard"])
+        self.assertIn("提要卡", text["zh"]["readCard"])
+
+    def test_paper_1_shows_its_misses_and_stays_in_verification(self):
+        page = read(os.path.join(ROOT, "papers", "auto-grading-lifecycle.html"))
+        box = re.search(r'id="evidence">(.*?)</section>', page, re.S).group(1)
+        for fact in ("dry run", "0 of 49", "4 of 35", "Not tested yet", "stays 查證中"):
+            self.assertIn(fact, box)
+        self.assertRegex(page, r'class="status"[^>]*>[^<]*查證中')
+        text = json.loads(re.search(r"^var I18N = (\{.*\});$", read(os.path.join(ROOT, "index.html")), re.M).group(1))
+        for lang in ("en", "zh"):
+            self.assertIn("#evidence", text[lang]["status"])
+            self.assertIn("49", text[lang]["status"])
 
 
 @unittest.skipUnless(os.path.isdir(VAULT), "no Dawn DB on this machine: %s" % VAULT)

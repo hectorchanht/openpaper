@@ -146,6 +146,34 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
       <p><strong>NO CLAIM BEFORE MATERIAL:</strong> the claim matures as the grader ships and verifies. Until then, unverified claims stay labelled 查證中.</p>
       <p lang="zh-Hant">評分機制係抄巨人嘅（PageRank、TrustRank、Eigenfactor、Penguin 時代嘅邊政策）；但「分數 → 升降級」嘅生命週期機器，世上冇現成嘅——生命週期本身就係 Dawn 嘅原創貢獻，篇論文 claim 嘅正正就係呢樣，唔多唔少。未有實物之前唔 claim：claim 隨住 grader 出貨同驗證先成熟。</p>
     </div>
+    <section class="claimbox" id="evidence">
+      <h3>First evidence, 2026-12-31 / 首批證據</h3>
+      <p><strong>The grader ran on the real canon for the first time. The result is negative: it found none of the founder's handpicks, and it would have demoted the main rule register.</strong> It was a dry run, so no file was moved. This paper stays 查證中.</p>
+      <p><strong>What ran.</strong> The scorer that already ranks Dawn's canon search (PageRank, restarted from the canon files), plus a new promote/demote step. A canon file is scored without its own seed vote. A score of 1 is the average file.</p>
+      <ul>
+        <li><strong>Promote:</strong> score at or above 2.40, the median of the canon files that other canon files cite, with citations from at least two folders.</li>
+        <li><strong>Demote:</strong> score below 1.20, half of that, and no change to the file for 30 days. Missing links alone never demote.</li>
+        <li><strong>Handpicks:</strong> 49 replies the founder marked with a reaction, each kept as a note. The grader never sees them as a signal.</li>
+      </ul>
+      <div class="twrap"><table><thead><tr><th>Measured</th><th>Result</th></tr></thead><tbody>
+        <tr><td>Files read</td><td>990, with 239 links between them</td></tr>
+        <tr><td>Kinds of file</td><td>100 canon, 127 copies of canon (not graded), 763 other notes</td></tr>
+        <tr><td>Canon files cited by another canon file</td><td>13 of 100</td></tr>
+        <tr><td>Notes it would promote</td><td>0 (2 were cited by canon and fell short)</td></tr>
+        <tr><td>Canon files it would demote</td><td>35</td></tr>
+        <tr><td>Canon files under the bar, but changed recently</td><td>52</td></tr>
+        <tr><td>Handpicks it would promote</td><td>0 of 49; none scored above zero</td></tr>
+        <tr><td>Demotions that hold a ruling marked GOLD under the founder's name</td><td>4 of 35, among them the main rule register and the long-term memory</td></tr>
+      </tbody></table></div>
+      <p><strong>Why it failed, as far as measured.</strong></p>
+      <ul>
+        <li>The link graph is too thin. Canon files mostly name each other in plain text: 70 of the 100 are named by another canon file, but only 13 are reached by a link the scorer can read.</li>
+        <li>The age test was not real. All 35 demotions carry the same file time, to the minute, so the 30 days count from one bulk write and not from the last real edit.</li>
+        <li>Nothing in the canon links to the handpicked notes, so a link score cannot find them.</li>
+      </ul>
+      <p><strong>Not tested yet:</strong> public handpicks, editor curation, and any real promotion or demotion. The dry run now repeats whenever the canon changes, and logs each entry that joins or leaves its lists.</p>
+      <p lang="zh-Hant"><strong>首次以真實 canon 試行，結果為負：</strong>創辦人親手挑選的 49 篇，無一獲升級；建議降級的 35 份之中，4 份載有創辦人標為 GOLD 的裁定，包括主規則冊。此為 dry run，未有移動任何檔案。主因有三：canon 之間多以純文字互相提及，可讀連結太少（100 份之中僅 13 份）；35 份的檔案時間完全相同，「30 日未改」並非真實修改日期；canon 之內並無連結指向該 49 篇。本論文維持查證中。</p>
+    </section>
 <h2>How Google Ranks the Internet — Copyable Mechanics for Corpus Auto-Grading</h2>
 <h3>Summary</h3>
 <p>Google did <strong>not</strong> rank the web by counting links. It solved a recursive eigenvector problem: <em>a page is important if important pages link to it, and each page divides its importance equally among the pages it links to.</em> That is PageRank (Brin &amp; Page, 1998). Everything since — TrustRank, Penguin, nofollow, SpamBrain, E-E-A-T, freshness, RankBrain — is either (a) a change to <strong>which edges count and how much</strong>, (b) a change to <strong>where the random walk restarts (the teleport vector)</strong>, or (c) a <strong>non-link quality/relevance signal blended on top</strong>. That decomposition is exactly how to build the corpus grader:</p>
@@ -304,8 +332,8 @@ AUDIT (every recompute): top sinks, new SCCs/cartel candidates, reciprocity outl
 /* Paper full texts are filed in their source language (Full-Text Law: the DB holds the whole,
    surfaces may summarise). The toggle switches this page's chrome labels. */
 var LBL = {
-  en: {back:"← All papers", filed:"Full text as filed in the Dawn DB (source language)."},
-  zh: {back:"← 全部論文", filed:"全文照 Dawn DB 所存原文刊出（來源語言）。"}
+  en: {back:"← All papers", filed:"Source text as filed in the Dawn DB (source language). The claim and evidence boxes were added on this page."},
+  zh: {back:"← 全部論文", filed:"來源全文照 Dawn DB 所存原文刊出（來源語言）；論點及證據兩欄為本頁所加。"}
 };
 var lang = "en";
 function apply(l){
