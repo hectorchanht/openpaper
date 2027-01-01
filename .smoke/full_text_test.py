@@ -85,6 +85,7 @@ class Labels(unittest.TestCase):
         self.assertEqual(rows["Promoted notes"][0], "4 of 10")
         self.assertEqual(rows["Demoted standing files"][0], "4 of 7")
         self.assertIn("never fed in as a signal", box)
+        self.assertIn("has not survived review yet", box)
         self.assertIn("zero by rule", box)
         self.assertRegex(page, r'class="status"[^>]*>[^<]*查證中')
         text = json.loads(re.search(r"^var I18N = (\{.*\});$", read(os.path.join(ROOT, "index.html")), re.M).group(1))
