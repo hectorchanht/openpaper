@@ -148,8 +148,8 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
       <p lang="zh-Hant">評分機制係抄巨人嘅（PageRank、TrustRank、Eigenfactor、Penguin 時代嘅邊政策）；但「分數 → 升降級」嘅生命週期機器，世上冇現成嘅——生命週期本身就係 Dawn 嘅原創貢獻，篇論文 claim 嘅正正就係呢樣，唔多唔少。未有實物之前唔 claim：claim 隨住 grader 出貨同驗證先成熟。</p>
     </div>
     <section class="claimbox" id="evidence">
-      <h3>Evidence: two dry runs on the real canon, 2026-12-31 / 證據：兩次試行</h3>
-      <p><strong>The second run no longer demotes the main rule register, but it still promotes none of the founder's handpicks: 0 of 49.</strong> Both were a dry run, so no file was moved. This paper stays 查證中 until a real move has run and survived review.</p>
+      <h3>Evidence: three dry runs and a blind review, 2026-12-31 to 2027-01-01 / 證據：三次試行，一次盲審</h3>
+      <p><strong>A blind review found 13 of 16 demotions right, but only 4 of 10 promotions.</strong> Dated reports were right every time, 9 of 9. The grader still promotes none of the founder's handpicks: 0 of 49. Every run so far was a dry run. This paper stays 查證中 until a real move has run and survived review.</p>
       <p><strong>What ran.</strong> The scorer that already ranks Dawn's canon search (PageRank, restarted from the canon files), plus a promote/demote step. A canon file is scored without its own seed vote. A score of 1 is the average file.</p>
       <ul>
         <li><strong>Promote:</strong> score at or above the median of the canon files that other canon files cite, with citations from at least two folders.</li>
@@ -162,30 +162,45 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <li><strong>Dates.</strong> A file time shared with another file is a batch copy, not an edit. The newest date the file itself states is used instead. The last write must also be 30 days old, because a file can be edited without stating a new date.</li>
         <li><strong>Rulings.</strong> A canon file that holds a ruling marked GOLD under the founder's name is never demoted. This is a rule, not a score.</li>
       </ul>
-      <div class="twrap"><table><thead><tr><th>Measured</th><th>Run 1</th><th>Run 2</th></tr></thead><tbody>
-        <tr><td>Files read</td><td>990</td><td>994</td></tr>
-        <tr><td>Citations read</td><td>239 links</td><td>239 links and 2,692 mentions</td></tr>
-        <tr><td>Canon files cited by another canon file</td><td>13 of 100</td><td>82 of 101</td></tr>
-        <tr><td>Promote bar / demote bar</td><td>2.40 / 1.20</td><td>1.99 / 1.00</td></tr>
-        <tr><td>Notes it would promote</td><td>0</td><td>10</td></tr>
-        <tr><td>Canon files it would demote</td><td>35</td><td>16</td></tr>
-        <tr><td>Canon files under the bar, but changed recently</td><td>52</td><td>23</td></tr>
-        <tr><td>Handpicks it would promote</td><td>0 of 49</td><td>0 of 49</td></tr>
-        <tr><td>Handpicks with any score above zero</td><td>0 of 49</td><td>1 of 49</td></tr>
-        <tr><td>Demotions that hold a GOLD ruling</td><td>4 of 35</td><td>0 of 16</td></tr>
+      <p><strong>What changed for run 3.</strong> Text that a job wrote now cites nothing, as §6 asks. It counts as generated only where it says so itself: a run stamp at the top of the file, or a block marked as generated. Ten files carry such a mark. Anything without one still counts as written by hand.</p>
+      <div class="twrap"><table><thead><tr><th>Measured</th><th>Run 1</th><th>Run 2</th><th>Run 3</th></tr></thead><tbody>
+        <tr><td>Files read</td><td>990</td><td>994</td><td>994</td></tr>
+        <tr><td>Citations read</td><td>239 links</td><td>239 links and 2,692 mentions</td><td>245 links and 2,258 mentions</td></tr>
+        <tr><td>Canon files cited by another canon file</td><td>13 of 100</td><td>82 of 101</td><td>83 of 102</td></tr>
+        <tr><td>Promote bar / demote bar</td><td>2.40 / 1.20</td><td>1.99 / 1.00</td><td>1.95 / 0.98</td></tr>
+        <tr><td>Notes it would promote</td><td>0</td><td>10</td><td>10</td></tr>
+        <tr><td>Canon files it would demote</td><td>35</td><td>16</td><td>12</td></tr>
+        <tr><td>Canon files under the bar, but changed recently</td><td>52</td><td>23</td><td>33</td></tr>
+        <tr><td>Handpicks it would promote</td><td>0 of 49</td><td>0 of 49</td><td>0 of 49</td></tr>
+        <tr><td>Handpicks with any score above zero</td><td>0 of 49</td><td>1 of 49</td><td>1 of 49</td></tr>
+        <tr><td>Demotions that hold a GOLD ruling</td><td>4 of 35</td><td>0 of 16</td><td>0 of 12</td></tr>
       </tbody></table></div>
       <p><strong>How to read it.</strong></p>
       <ul>
         <li>The canon had moved a little between the runs. The run 1 rules on the run 2 canon give 33 demotions, 3 of them with a GOLD ruling.</li>
         <li>The GOLD rule did not have to act in run 2: every file with a ruling either scored above the demote bar or had changed recently. From now on that row is zero by rule, so it no longer tests the score.</li>
-        <li>Of the 16 demotions, 9 are dated one-off reports and 7 are standing canon files. Nobody has reviewed the 16 demotions or the 10 promotions yet.</li>
-        <li>The handpicks still fail. Almost nothing in the canon names those notes, so a citation score cannot find them, with or without mentions.</li>
+        <li>Run 3 reads fewer mentions mainly because the canon was edited in between. On the same files, the new rule removes 58 citations, and one promotion drops out.</li>
         <li>The stated date is an estimate. For 23 canon files with a git history, it was within a day of the last commit for 16 and too early for 7, by up to 30 days. That is why the last write must be old as well.</li>
         <li>One fix came after a first look at run 2: a file name used in 31 folders had been read as one file, and an unrelated note topped the list. The folder rule above removed it. The handpick result was 0 of 49 before and after.</li>
         <li>Canon search still ranks by links only. With mentions, 168 canon titles were found first 125 times against 124, but the top result of about 3 in 10 real searches changed, with no sign that it was better.</li>
       </ul>
-      <p><strong>Not tested yet:</strong> public handpicks, editor curation, and any real promotion or demotion. Generated lists are not told apart from written text, though §6 gives them no weight. The dry run repeats whenever the canon changes, and logs each entry that joins or leaves its lists.</p>
-      <p lang="zh-Hant"><strong>第二次試行：</strong>主規則冊不再被列入降級，但創辦人親手挑選的 49 篇，仍無一獲升級。是次加入三項改動：正文提及檔名亦算引用（權重 0.3，連結為 1）；批次複製的檔案時間不當作修改日期；載有 GOLD 裁定的檔案絕不降級。canon 之間有引用的檔案由 100 份之中 13 份增至 101 份之中 82 份；建議降級由 35 份減至 16 份，其中載有 GOLD 裁定者由 4 份減至 0 份；建議升級由 0 份增至 10 份，全部尚未經人手審核。親選筆記落空，因 canon 之內幾乎無檔案提及它們。兩次均為 dry run，未有移動任何檔案。本論文維持查證中，直至真實升降執行並通過審核。</p>
+      <p><strong>The review.</strong> An AI judge that did not build the grader read the 26 files that run 2 would move, mixed with 10 files it would leave alone. It saw no score, no file name and no proposed direction. For each file it said whether the text is standing canon, and why. A move is right when the judge agrees with it.</p>
+      <div class="twrap"><table><thead><tr><th>Reviewed</th><th>Right</th><th>What was wrong</th></tr></thead><tbody>
+        <tr><td>Demoted one-off reports</td><td>9 of 9</td><td>none</td></tr>
+        <tr><td>Demoted standing files</td><td>4 of 7</td><td>a method, a restore procedure and a reference map, all in force but rarely cited</td></tr>
+        <tr><td>Promoted notes</td><td>4 of 10</td><td>three research reports, two briefs for one job, one work queue</td></tr>
+        <tr><td>Files left alone</td><td>9 of 10</td><td>one recovery procedure that belongs in the canon</td></tr>
+      </tbody></table></div>
+      <ul>
+        <li><strong>The pattern.</strong> Citations show how much a file is used, not what kind of file it is. A work queue is cited often, and a restore procedure almost never.</li>
+        <li><strong>Limits.</strong> This is one judge and 36 files. Four of the 7 standing files had been edited between run 2 and the review, so the judge read the later text. On the 12 demotions that had not changed, 10 were right. Three of the 4 promotions called right were low-confidence calls.</li>
+        <li><strong>A second opinion.</strong> A separate audit the same day judged 9 of the 10 promotions and differed on one. It would also keep three files the blind judge would demote: the draft whitepaper, the record of the founding night, and a component guide that has since become a pointer.</li>
+      </ul>
+      <p><strong>Can a citation score ever find the handpicks?</strong> Not in this canon. Only 1 of the 49 can be reached from the canon by any chain of citations, and none is cited from two folders that the canon reaches. So no choice of weights could promote one. Of the other 714 notes, 335 can be reached. A citation says that the canon uses a note. A handpick says that the founder valued a reply. The canon often takes in the idea without naming the note it came from. The handpicks therefore test something this score does not measure. They stay a check and are never fed in as a signal.</p>
+      <p><strong>The first real move.</strong> The 8 reports that a job wrote leave the canon folder for an archive. Both reviews agree on them. Each file is checked and backed up first, and the move can be undone. It was handed over on 2027-01-01 and is not confirmed yet; the result is checked a week later.</p>
+      <p><strong>Moving files moves the bar.</strong> The bar is a median, so it shifts when files leave. In a simulation, archiving those 8 reports raised the promote bar from 1.95 to 2.40 and put one more canon file on the demotion list. Repeated moves could therefore demote files that nobody touched. The bar should stay fixed between reviews.</p>
+      <p><strong>Not tested yet:</strong> public handpicks, editor curation, and any real promotion. The dry run repeats whenever the canon changes, and logs each entry that joins or leaves its lists.</p>
+      <p lang="zh-Hant"><strong>盲審結果：</strong>由未參與製作 grader 的 AI 評審，在不知分數、檔名及升降方向下逐份閱讀：降級 16 項之中 13 項正確，其中有日期的一次性報告 9 項全對；升級 10 項之中只有 4 項正確。引用只反映檔案有多常用，不反映屬何種檔案：工作清單常被引用，還原程序則甚少。第三次試行起，自稱由 job 寫成的文字不再算作引用。親選 49 篇仍無一獲升級：從 canon 沿引用只能到達其中 1 篇，故任何權重亦無法選中；親選所驗證者並非此分數所量度之事，只作核對，絕不作為輸入。首項真實移動為 8 份由 job 寫成的報告，移出 canon 資料夾而存檔，可還原，2027-01-01 已交付執行，尚待確認。本論文維持查證中。</p>
     </section>
 <h2>How Google Ranks the Internet — Copyable Mechanics for Corpus Auto-Grading</h2>
 <h3>Summary</h3>
