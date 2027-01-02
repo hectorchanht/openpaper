@@ -2,7 +2,7 @@
 """page_behaviour_test.py - the scripts in the pages do what a reader relies on.
 
 Serves the repo tree on localhost and drives real pages in headless Chrome: the EN/繁中 switch, the paper
-cards, and the analytics opt-out. Analytics calls are captured in the page, so nothing is sent.
+cards, the theme button, the language carried between pages, and the analytics opt-out. Analytics calls are captured in the page, so nothing is sent.
 Usage: python3 .smoke/page_behaviour_test.py     (fails, never skips, without Chrome)
 """
 import functools
@@ -36,7 +36,9 @@ Object.defineProperty(navigator, 'sendBeacon', { value: undefined });
 </script>"""
 AFTER = """<pre id="probe"></pre><script>
 var probe = (function () { %s })();
-document.getElementById('probe').textContent = JSON.stringify({ value: probe, errors: errors });
+Promise.resolve(probe).then(function (value) {
+  document.getElementById('probe').textContent = JSON.stringify({ value: value, errors: errors });
+});
 </script>"""
 
 
@@ -155,6 +157,42 @@ class PageBehaviour(unittest.TestCase):
                 self.assertEqual((zh["lang"], zh["on"], zh["text"]), ("zh-Hant", ["zh"], "← 全部論文"))
                 self.assertEqual((en["lang"], en["on"], en["text"]), ("en", ["en"], "← All papers"))
 
+    # The shared language and theme scripts finish their work after load, so look then.
+    LOADED = """return new Promise(done => addEventListener('load', () => setTimeout(async () => {
+        const settle = () => new Promise(r => setTimeout(r, 50));
+        done(await (async () => { %s })()) }, 50)))"""
+
+    def test_language_picked_in_the_hall_is_saved_for_every_dawn_page(self):
+        r = self.run_page("index.html", self.SWITCH + self.LOADED % """press('zh'); await settle();
+            return localStorage.getItem('dawn-lang')""")
+        self.assertEqual(r, "zh")
+
+    def test_pages_open_in_the_language_the_reader_came_with(self):
+        look = self.SWITCH + self.LOADED % "return look()"
+        for page in ("index.html", "papers/cold-gas-giant.html", "papers/auto-grading-lifecycle.html"):
+            for saved, query, want in (("zh", "", "zh-Hant"), ("en", "", "en"), ("en", "?lang=zh", "zh-Hant"),
+                                       ("zh", "?lang=en", "en")):
+                with self.subTest(page, saved=saved, query=query):
+                    r = self.run_page(page + query, look, "localStorage.setItem('dawn-lang', '%s')" % saved)
+                    self.assertEqual((r["lang"], r["on"]), (want, [want[:2]]))
+
+    THEME = """function look() { return [document.documentElement.dataset.theme, localStorage.getItem('dawn-theme'),
+            document.querySelector('meta[name=theme-color]').content] }"""
+
+    def test_theme_opens_as_saved_and_dark_otherwise(self):
+        for page in ("index.html", "papers/cold-gas-giant.html"):
+            for saved, want in (("light", ("light", "#f6f1e6")), ("dark", ("dark", "#0a0a0b")), ("junk", ("dark", "#0a0a0b"))):
+                with self.subTest(page, saved=saved):
+                    r = self.run_page(page, self.THEME + "return look()", "localStorage.setItem('dawn-theme', '%s')" % saved)
+                    self.assertEqual((r[0], r[2]), want)
+
+    def test_theme_button_switches_and_remembers(self):
+        for page in ("index.html", "papers/cold-gas-giant.html"):
+            with self.subTest(page):
+                r = self.run_page(page, self.THEME + self.LOADED % """const b = document.querySelector('[data-theme-toggle]');
+                    b.click(); const one = look(); b.click(); return [one, look()]""")
+                self.assertEqual(r, [["light", "light", "#f6f1e6"], ["dark", "dark", "#0a0a0b"]])
+
     ANALYTICS = """DA.flush(); return { events: sent, enabled: DA._state.enabled,
         anon: localStorage.getItem('dawn-anon-id') }"""
 
@@ -174,6 +212,22 @@ class PageBehaviour(unittest.TestCase):
             with self.subTest(name):
                 r = self.run_page("index.html", "DA.track('x');" + self.ANALYTICS, before)
                 self.assertEqual(r, {"events": [], "enabled": False, "anon": None})
+
+    def test_outbound_click_sends_only_the_host(self):
+        r = self.run_page("index.html", """DA.flush(); var before = sent.length;
+            document.addEventListener('click', e => e.preventDefault());
+            ['https://example.org/private?q=secret', '/papers/cold-gas-giant'].forEach(function (h) {
+              var a = document.createElement('a'); a.href = h; document.body.appendChild(a); a.click() });
+            DA.flush(); return sent.slice(before).map(e => [e.event, e.properties.dest, JSON.stringify(e).includes('secret')])""")
+        self.assertEqual(r, [["outbound", "example.org", False]])
+
+    # Known bug (found 2027-01-01): endSession() turns sending off before it flushes, so session_end, and
+    # everything queued since the last 5s flush, is never sent. Fixed = "unexpected success": drop the decorator.
+    @unittest.expectedFailure
+    def test_leaving_the_page_sends_what_is_queued(self):
+        r = self.run_page("index.html", """window.dispatchEvent(new Event('pagehide'));
+            return sent.map(e => e.event)""")
+        self.assertEqual(r, ["session_start", "pageview", "session_end"])
 
     def test_opting_out_mid_visit_stops_events_and_forgets_the_id(self):
         r = self.run_page("index.html", """DA.flush(); DA.setOptOut(true); var before = sent.length;

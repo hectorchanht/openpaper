@@ -52,6 +52,28 @@ def bad_external(doc):
     return [h for h in hrefs(doc) if h.startswith("http") and re.search(r"[^\x21-\x7e]", h)]
 
 
+def own_refs(file):
+    """(ref, path) for every link and asset of a page that points at this site."""
+    doc = read(file)
+    for ref in sorted(set(hrefs(doc) + site.asset_refs(doc))):
+        u = urllib.parse.urlparse(urllib.parse.urljoin(BASE + "/" + file, ref))
+        if "%s://%s" % (u.scheme, u.netloc) == BASE:
+            yield ref, u.path
+
+
+def on_disk(path):
+    return os.path.isfile(os.path.join(ROOT, PAGES.get(path) or urllib.parse.unquote(path).lstrip("/")))
+
+
+def published(path):
+    return any(path.startswith(r[:-1]) if r.endswith("*") else path == r
+               for r in json.loads(read("_routes.json"))["exclude"])
+
+
+def offline_list():
+    return json.loads(re.search(r"^self\.DAWN_OFFLINE = (\[.*?\]);$", read("sw.js"), re.S | re.M).group(1))
+
+
 class SiteIntegrity(unittest.TestCase):
     def test_papers_exist(self):
         self.assertGreater(len(PAPERS), 0)
@@ -79,18 +101,39 @@ class SiteIntegrity(unittest.TestCase):
                 self.assertEqual(meta(doc, "og:image"), BASE + "/og.png")
 
     def test_internal_links_and_assets_are_published_files(self):
-        exclude = json.loads(read("_routes.json"))["exclude"]
         for file in PAGES.values():
-            doc = read(file)
-            for ref in set(hrefs(doc) + site.asset_refs(doc)):
-                u = urllib.parse.urlparse(urllib.parse.urljoin(BASE + "/" + file, ref))
-                if u.scheme not in ("http", "https") or "%s://%s" % (u.scheme, u.netloc) != BASE:
-                    continue
+            for ref, path in own_refs(file):
                 with self.subTest(file, ref=ref):
-                    disk = PAGES.get(u.path) or urllib.parse.unquote(u.path).lstrip("/")
-                    self.assertTrue(os.path.isfile(os.path.join(ROOT, disk)), "no such file")
-                    self.assertTrue(any(u.path.startswith(r[:-1]) if r.endswith("*") else u.path == r for r in exclude),
-                                    "not on the _routes.json allowlist, so it answers 404")
+                    self.assertTrue(on_disk(path), "no such file")
+                    self.assertTrue(published(path), "not on the _routes.json allowlist, so it answers 404")
+
+    def test_offline_list_holds_only_published_files_once(self):
+        # One entry that answers 404 can stop the whole site from being saved.
+        saved = offline_list()
+        self.assertEqual(len(saved), len(set(saved)))
+        for path in saved:
+            with self.subTest(path):
+                if path.startswith("https://"):
+                    self.assertTrue(path.startswith("https://dawnstudio.app/lib/"))
+                else:
+                    self.assertTrue(on_disk(path), "no such file")
+                    self.assertTrue(published(path), "answers 404")
+
+    def test_every_page_and_what_it_loads_is_saved_for_offline(self):
+        saved = set(offline_list())
+        self.assertEqual(set(PAGES) - saved, set())
+        for file in PAGES.values():
+            with self.subTest(file):
+                needs = {urllib.parse.urljoin(BASE + "/" + file, r) for r in site.asset_refs(read(file))}
+                self.assertEqual({n.removeprefix(BASE) for n in needs} - saved, set())
+
+    def test_every_page_turns_offline_on(self):
+        self.assertTrue(published("/sw.js"))
+        worker = read("sw.js")
+        self.assertLess(worker.index("self.DAWN_OFFLINE ="), worker.index("importScripts("), "the list must be set first")
+        for file in PAGES.values():
+            with self.subTest(file):
+                self.assertIn("https://dawnstudio.app/lib/dawn-offline/v1/dawn-offline.js", site.asset_refs(read(file)))
 
     def test_manifest_icons_exist(self):
         icons = json.loads(read("site.webmanifest"))["icons"]
