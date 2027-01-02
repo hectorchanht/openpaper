@@ -84,6 +84,10 @@ class Labels(unittest.TestCase):
         self.assertEqual(rows["Canon files cited by another canon file"], ["13 of 100", "82 of 101", "83 of 102"])
         self.assertEqual(rows["Promoted notes"][0], "4 of 10")
         self.assertEqual(rows["Demoted standing files"][0], "4 of 7")
+        self.assertEqual([rows[k][0] for k in ("Notes it still promoted", "Notes that say they are temporary", "Canon that says it is standing")],
+                         ["4 of 11", "8 of 9", "5 of 6"])
+        self.assertIn("caught only 1 of 8 wrong promotions", box)
+        self.assertNotIn("should stay fixed", box)
         self.assertIn("never fed in as a signal", box)
         self.assertIn("has not survived review yet", box)
         self.assertIn("zero by rule", box)
